@@ -31,35 +31,39 @@ import ph.com.sheen.encryption.model.CryptoKey
 @Preview
 fun App() {
     MaterialTheme {
-        val encrypData1 by remember { mutableStateOf("") }
-        val key = "SheenSheenSheen1".encodeToByteArray()
-        val crypto = Crypto()
-        val encrypData =
-            crypto.symmetricCrypto.encrypt("Sheen".encodeToByteArray(), CryptoKey(raw = key))
-        val decryptedData =
-            crypto.symmetricCrypto.decrypt(encrypData.encodeToByteArray(), CryptoKey(raw = key))
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text(encrypData)
-                    Text(decryptedData)
-                }
-            }
+
+        Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
+            LoadingSkeleton()
         }
+//        val encrypData1 by remember { mutableStateOf("") }
+//        val key = "SheenSheenSheen1".encodeToByteArray()
+//        val crypto = Crypto()
+//        val encrypData =
+//            crypto.symmetricCrypto.encrypt("Sheen".encodeToByteArray(), CryptoKey(raw = key))
+//        val decryptedData =
+//            crypto.symmetricCrypto.decrypt(encrypData.encodeToByteArray(), CryptoKey(raw = key))
+//        var showContent by remember { mutableStateOf(false) }
+//        Column(
+//            modifier = Modifier
+//                .background(MaterialTheme.colorScheme.primaryContainer)
+//                .safeContentPadding()
+//                .fillMaxSize(),
+//            horizontalAlignment = Alignment.CenterHorizontally,
+//        ) {
+//            Button(onClick = { showContent = !showContent }) {
+//                Text("Click me!")
+//            }
+//            AnimatedVisibility(showContent) {
+//                val greeting = remember { Greeting().greet() }
+//                Column(
+//                    modifier = Modifier.fillMaxWidth(),
+//                    horizontalAlignment = Alignment.CenterHorizontally,
+//                ) {
+//                    Image(painterResource(Res.drawable.compose_multiplatform), null)
+//                    Text(encrypData)
+//                    Text(decryptedData)
+//                }
+//            }
+//        }
     }
 }

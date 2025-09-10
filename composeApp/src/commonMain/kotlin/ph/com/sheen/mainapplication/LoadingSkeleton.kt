@@ -2,12 +2,16 @@ package ph.com.sheen.mainapplication
 
 import androidx.compose.animation.animateColor
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,13 +33,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.dropShadow
+import androidx.compose.ui.draw.innerShadow
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.shadow.DropShadowPainter
+import androidx.compose.ui.graphics.shadow.Shadow
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import org.jetbrains.compose.ui.tooling.preview.Preview
@@ -89,18 +99,38 @@ fun LoadingSkeleton() {
     )
 
 
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+
+    val animatePadding by animateDpAsState(
+        targetValue = if (isPressed) 0.dp else 2.dp
+    )
+
+
     Surface(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .dropShadow(
+                shape = RoundedCornerShape(
+                    topStart = 16.dp,
+                    topEnd = 16.dp,
+                    bottomStart = 8.dp,
+                    bottomEnd = 8.dp
+                ),
+                shadow = Shadow(
+                    radius = 20.dp,
+                    color = Color.Red,
+                    spread = 1.dp,
+                )
+            ).fillMaxWidth()
+            .padding(animatePadding),
         shape = RoundedCornerShape(
             topStart = 16.dp,
             topEnd = 16.dp,
             bottomStart = 8.dp,
             bottomEnd = 8.dp
-        ),
-        color = Color.White,
-        shadowElevation = 8.dp
+        )
     ) {
-        Column {
+        Column(Modifier.clickable(interactionSource = interactionSource, onClick = {})) {
             Row(Modifier.padding(start = 12.dp, top = 10.dp, end = 10.dp, bottom = 12.dp)) {
                 Spacer(
                     modifier = Modifier
